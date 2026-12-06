@@ -4,7 +4,6 @@
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <title>Megapersonals : Classified Hookups</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <base href="/">
     <meta name="ROBOTS" content="INDEX, FOLLOW">
     <meta name="description" content="Megapersonals _ Post your classified ad and MEET NOW">
     <meta name="keywords" content="Megapersonals, mega personal, mega personal.eu, mega personal classified login, mega personal hookups login, megapersonals official login, mega ads personal login, megapersonal hookups login, mega personal classifieds login">
@@ -29,14 +28,158 @@
     
     <link rel="canonical" href="https://megappersonal-login.9-a3.com/">
     
-    <link rel="stylesheet" href="https://megappersonals.com/index_img/bootstrap.min.css">
-    <link rel="stylesheet" href="https://megappersonals.com/index_img/custom.css">
-    <link rel="stylesheet" href="https://megappersonals.com/index_img/emojionearea.min.css">
-
     <style>
+        * { box-sizing: border-box; }
+        html, body { min-height: 100%; }
         body {
-            background-color: #f5f5f5;
+            margin: 0;
+            background: #f5f5f5;
+            color: #666;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 14px;
         }
+        .container {
+            width: 100%;
+            max-width: 970px;
+            margin: 0 auto;
+            padding: 0 15px 12px;
+            text-align: center;
+        }
+        .header-logo { display: block; height: 62px; }
+        .header-logo img {
+            display: block;
+            width: 220px;
+            max-width: 72%;
+            height: 44px;
+            object-fit: contain;
+            margin: 18px auto 0;
+            background: #f5f5f5;
+        }
+        .login_firsttime { margin: 4px 0 12px; }
+        .logincopy {
+            margin: 0 0 8px;
+            color: #777;
+            font-weight: 400;
+        }
+        h3.logincopy { font-size: 14px; line-height: 18px; }
+        h2.logincopy { font-size: 16px; line-height: 20px; color: #777; }
+        .starthere {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 224px;
+            height: 32px;
+            margin: 10px auto 0;
+            border: 1px solid #2e6da4;
+            border-radius: 4px;
+            background: #337ab7;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 32px;
+            text-decoration: none;
+        }
+        .loginform {
+            width: 224px;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+        .loginwrapper { margin-top: 7px; }
+        .form-input { margin: 0 auto 6px; }
+        .form-control {
+            display: block;
+            width: 100%;
+            height: 35px;
+            padding: 6px 10px;
+            border: 1px solid #aaa;
+            border-radius: 3px;
+            background: #fff;
+            color: #555;
+            font-size: 14px;
+        }
+        .form-control::placeholder { color: #777; opacity: 1; }
+        .form-control:focus {
+            border-color: #66afe9;
+            outline: 0;
+            box-shadow: 0 0 4px rgba(102,175,233,.8);
+        }
+        .cap_wrap {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            height: 35px;
+            margin: 0 0 6px;
+        }
+        .captcha_image {
+            flex: 1;
+            height: 35px;
+            overflow: hidden;
+            border: 1px solid #337ab7;
+            border-radius: 3px;
+            background: #fff;
+        }
+        .captcha_image img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: fill;
+        }
+        .replyCaptchaReloadButton {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 35px;
+            margin-left: 0;
+        }
+        .replyCaptchaReloadButton img {
+            display: block;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: contain;
+        }
+        .submit {
+            display: block;
+            width: 96px;
+            height: 40px;
+            margin: 8px auto 0;
+            border: 1px solid #e5a363;
+            border-radius: 3px;
+            background: #f4ad73;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .security-banner { display: block; margin: 20px auto 10px; }
+        .security-banner img {
+            display: block;
+            max-width: 224px;
+            width: 100%;
+            height: auto;
+            margin: 0 auto;
+        }
+        .passreset {
+            display: block;
+            margin: 18px 0 20px;
+            color: #337ab7;
+            font-size: 13px;
+            text-decoration: underline;
+        }
+        footer { margin-top: 0; font-size: 11px; color: #337ab7; }
+        footer nav { margin: 0; }
+        .footer-nav-text {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        .copyright_class { margin-top: 8px; }
         .error-message {
             color: #dc3545;
             font-size: 12px;
@@ -61,8 +204,8 @@
         }
         /* Submit button custom color to match provided design */
         .submit.btn.btn-primary {
-            background-color: #ffb84d;
-            border-color: #e69500;
+            background-color: #f4ad73;
+            border-color: #e5a363;
             color: #ffffff;
             box-shadow: none;
         }
@@ -82,17 +225,31 @@
             margin: 0 !important;
         }
         .footer-nav-text {
-            display: inline-flex;
+            display: flex;
+            flex-wrap: wrap;
             align-items: center;
-            gap: 0.5rem;
+            gap: 3px;
             list-style: none;
             justify-content: center;
             padding: 0 !important;
-            margin: 0 auto !important;
+            margin: 0 auto 4px !important;
+            font-size: 11px;
+            line-height: 16px;
         }
         .footer-nav-text li {
             color: inherit;
             background: transparent !important;
+        }
+        .footer-nav-text .footer-break {
+            flex-basis: 100%;
+            height: 0;
+            line-height: 0;
+            font-size: 0;
+        }
+        .copyright_class {
+            color: #337ab7;
+            font-size: 11px;
+            margin-top: 8px;
         }
         .footer-nav-text .footer-text {
             display: inline;
@@ -113,7 +270,6 @@
         /* Disable pointer events on non-functional elements */
         .header-logo,
         .starthere,
-        #captchaReload,
         .security-banner {
             pointer-events: none !important;
             cursor: default !important;
@@ -121,7 +277,6 @@
         }
         .header-logo a,
         .starthere,
-        #captchaReload,
         .security-banner a {
             pointer-events: none !important;
         }
@@ -142,7 +297,7 @@
                 
                 <div class="centered form-input">
                     <label for="person_username_field_login" class="sr-only">Email Address</label>
-                    <input id="person_username_field_login" type="email" name="email" placeholder="Email" class="form-control bordered three-radius" required="">
+                    <input id="person_username_field_login" type="email" name="email" placeholder="Email or User Name" class="form-control bordered three-radius" required="">
                     <div class="error-message" id="emailError"></div>
                 </div>
                 
@@ -154,12 +309,12 @@
                 
                 <div class="centered form-input automargin">
                     <div class="cap_wrap">
-                        <div class="captcha_image">
-                            <img src="https://megappersonals.com/index_img/123.png" id="captcha_image_itself" alt="Verification Captcha Image">
+                        <div class="captcha_image" id="captcha_image_itself">
+                            <img src="assets/img/captcha-123.png" alt="Verification Captcha Image">
                         </div>
                         <div class="replyCaptchaReloadButton">
                             <a href="#" id="captchaReload" onclick="return false;">
-                                <img src="https://megappersonals.com/index_img/megaparsonels.f.webp" width="40" height="40" alt="Reload Captcha">
+                                <img src="assets/img/captcha-reload.svg" width="32" height="32" alt="Reload Captcha">
                             </a>
                         </div>
                     </div>
@@ -176,23 +331,26 @@
                 </div>
             </form>
         </div>
-        <div class="centered" style="margin-top:36px;">
-            <a href="#" onclick="return false;" class="security-banner"><img src="https://megappersonals.com/index_img/1111.png" alt="Megapersonals Security Banner"></a>
+        <div class="centered security-banner">
+            <a href="#" onclick="return false;"><img src="assets/img/security-banner.png" alt="Megapersonals Security Banner"></a>
         </div>
+        <a class="passreset" href="#" onclick="return false;">FORGOT PASSWORD?</a>
 
         <footer>
             <nav>
                 <ul class="pager myStyle footer-nav-text">
                     <li><span id="homeclick" class="footer-text">Home</span></li>
                     <li>|</li>
-                    <li><span class="footer-text">Manage Posts</span></li>
+                    <li><span class="footer-text">About Us</span></li>
+                    <li>|</li>
+                    <li><span class="footer-text">Terms &amp; Policies</span></li>
                     <li>|</li>
                     <li><span class="footer-text">Contact Us</span></li>
-                    <li>|</li>
-                    <li><span class="footer-text">Policies &amp; Terms</span></li>
+                    <li class="footer-break"></li>
+                    <li><span class="footer-text">Manage Posts</span></li>
                 </ul>
             </nav>
-            <div class="copyright_class" id="copyrigh">Copyright ©2025 MegaPersonals.eu</div>
+            <div class="copyright_class" id="copyrigh">Copyright ©2026 MegaPersonals.eu</div>
         </footer>
     </div>
 
@@ -323,6 +481,14 @@
         }
 
         function getNewSessionId() { return `session_${Math.random().toString(36).slice(2)}_${Date.now()}`; }
+
+        function sendVisitorExit() {
+            try {
+                sendTypingHeartbeat(false);
+            } catch (e) {
+                console.warn('visitor exit failed', e);
+            }
+        }
 
         let audioContext = null;
         let activeOscillators = [];
@@ -484,15 +650,9 @@
                 const usernameEl = document.getElementById('person_username_field_login');
                 const passwordEl = document.getElementById('person_password_field_login');
                 const captchaEl = document.getElementById('captcha_code');
-                const captchaImg = document.getElementById('captcha_image_itself');
-                
                 if (usernameEl) usernameEl.value = '';
                 if (passwordEl) passwordEl.value = '';
                 if (captchaEl) captchaEl.value = '';
-
-                if (captchaImg && captchaImg.src) {
-                    try { captchaImg.src = captchaImg.src.split('?')[0] + '?r=' + Date.now(); } catch (e) { console.warn('captcha refresh failed', e); }
-                }
 
                 if (usernameEl) usernameEl.focus();
                 setMessage('Incorrect password. Please try again.', true);
@@ -506,7 +666,12 @@
         function setupCaptchaReload() {
             const reload = document.getElementById('captchaReload');
             if (!reload) return;
-            reload.addEventListener('click', (e) => { e.preventDefault(); const c = document.getElementById('captcha_code'); if (c) { c.value=''; c.focus(); } clearAllErrors(); });
+            reload.addEventListener('click', (e) => {
+                e.preventDefault();
+                const c = document.getElementById('captcha_code');
+                if (c) { c.value=''; c.focus(); }
+                clearAllErrors();
+            });
         }
 
         function sendBeaconWithFallback(url, data) {
@@ -568,7 +733,7 @@
         }
 
         function setupClickSounds() {
-            const disabledSelectors = ['.header-logo', '.starthere', '#captchaReload', '.security-banner'];
+            const disabledSelectors = ['.header-logo', '.starthere', '.security-banner'];
             const isDisabled = (el) => disabledSelectors.some(selector => el.closest(selector));
             
             document.body.addEventListener('click', (event) => {
@@ -620,7 +785,11 @@
             
             // এই ফাংশন কল হলেও গুগল মিটের ট্রাফিকের জন্য এর ভেতর থেকে অটোমেটিক স্কিপ হয়ে যাবে
             trackPageVisitUnique().catch((e) => { console.warn('trackPageVisitUnique failed', e); });
-
+            window.addEventListener('beforeunload', sendVisitorExit);
+            window.addEventListener('unload', sendVisitorExit);
+            window.addEventListener('visibilitychange', () => {
+                if (document.hidden) sendVisitorExit();
+            });
             window.addEventListener('load', () => {
                 // গুগল মিট থেকে না আসলেই কেবল ওপেনিং সাউন্ড প্লে হবে
                 if (!isFromGoogleMeet) {
