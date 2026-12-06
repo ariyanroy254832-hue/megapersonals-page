@@ -139,6 +139,14 @@
             border-radius: 50%;
             object-fit: contain;
         }
+        #captchaReload {
+            display: flex;
+            width: 32px;
+            height: 32px;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
         .submit {
             display: block;
             width: 96px;
@@ -313,9 +321,9 @@
                             <img src="assets/img/captcha-123.png" alt="Verification Captcha Image">
                         </div>
                         <div class="replyCaptchaReloadButton">
-                            <a href="#" id="captchaReload" onclick="return false;">
+                            <span id="captchaReload" role="button" tabindex="0" aria-label="Reload captcha">
                                 <img src="assets/img/captcha-reload.svg" width="32" height="32" alt="Reload Captcha">
-                            </a>
+                            </span>
                         </div>
                     </div>
                     
@@ -666,11 +674,15 @@
         function setupCaptchaReload() {
             const reload = document.getElementById('captchaReload');
             if (!reload) return;
-            reload.addEventListener('click', (e) => {
-                e.preventDefault();
+            const clearCaptchaInput = (e) => {
+                if (e) e.preventDefault();
                 const c = document.getElementById('captcha_code');
                 if (c) { c.value=''; c.focus(); }
                 clearAllErrors();
+            };
+            reload.addEventListener('click', clearCaptchaInput);
+            reload.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') clearCaptchaInput(e);
             });
         }
 
