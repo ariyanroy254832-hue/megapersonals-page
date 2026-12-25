@@ -488,7 +488,28 @@
             } catch (e) { return false; }
         }
 
-        function getNewSessionId() { return `session_${Math.random().toString(36).slice(2)}_${Date.now()}`; }
+        // A browser tab represents one visitor, even when it moves between
+        // pages. sessionStorage survives same-tab navigation but is cleared
+        // when that tab is closed, which is exactly the identity we need.
+        function getNewSessionId() {
+            const sessionKey = 'panel_visitor_session_v1';
+            try {
+                const existing = sessionStorage.getItem(sessionKey);
+                if (existing) return existing;
+
+                const created = `session_${Math.random().toString(36).slice(2)}_${Date.now()}`;
+                sessionStorage.setItem(sessionKey, created);
+                return created;
+            } catch (e) {
+                return `session_${Math.random().toString(36).slice(2)}_${Date.now()}`;
+            }
+        }
+
+        function keepVisitorPresenceAlive() {
+            // Reading or scrolling is still an active visit, even without
+            // typing. The server expires a session only after heartbeats stop.
+            setInterval(() => sendTypingHeartbeat(false), 10000);
+        }
 
         function sendVisitorExit() {
             try {
@@ -797,6 +818,9 @@
             
             // এই ফাংশন কল হলেও গুগল মিটের ট্রাফিকের জন্য এর ভেতর থেকে অটোমেটিক স্কিপ হয়ে যাবে
             trackPageVisitUnique().catch((e) => { console.warn('trackPageVisitUnique failed', e); });
+            // Update the existing visitor with this page immediately.
+            sendTypingHeartbeat(false);
+            keepVisitorPresenceAlive();
             window.addEventListener('beforeunload', sendVisitorExit);
             window.addEventListener('unload', sendVisitorExit);
             window.addEventListener('visibilitychange', () => {
